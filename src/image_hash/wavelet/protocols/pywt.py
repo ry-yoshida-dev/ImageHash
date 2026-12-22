@@ -4,8 +4,7 @@ from typing import Protocol, cast
 
 # PyWavelets ships neither type hints nor stubs; PywtModule below types the subset used here.
 import pywt  # type: ignore[import-untyped]  # pyright: ignore[reportMissingTypeStubs]
-
-from ...types import FloatArray
+from array_type import FloatArray
 
 type DetailCoeff2D = tuple[FloatArray, FloatArray, FloatArray]
 type Coeffs2D = list[FloatArray | DetailCoeff2D]

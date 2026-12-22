@@ -8,10 +8,10 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from array_type import FloatArray, NumericArray
 
 from image_hash.hasher import ImageHasher
 from image_hash.method import HashMethod
-from image_hash.types import FloatArray, NumericArray
 from image_hash.wavelet import WaveletHash
 
 

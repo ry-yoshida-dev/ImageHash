@@ -1,10 +1,10 @@
 from typing import override
 
 import numpy as np
+from array_type import FloatArray, NumericArray
 from scipy.spatial.distance import cdist
 
 from ..hasher import ImageHasher
-from ..types import FloatArray, NumericArray
 
 
 class VectorHasher(ImageHasher, is_bit_convertible=False):

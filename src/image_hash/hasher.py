@@ -7,9 +7,9 @@ from typing import ClassVar
 
 import cv2
 import numpy as np
+from array_type import FloatArray, IntegerArray, NumericArray, UInt8Array
 
 from .method import HashMethod
-from .types import FloatArray, IntegerArray, NumericArray, UInt8Array
 from .wavelet import WaveletHash
 
 

@@ -7,8 +7,7 @@ Provides image sources (dummy, synthetic similar, from paths).
 from pathlib import Path
 
 import pytest
-
-from image_hash.types import NumericArray
+from array_type import NumericArray
 
 from ._helpers import load_images_from_paths, make_dummy_images, make_similar_images
 

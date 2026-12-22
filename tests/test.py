@@ -13,11 +13,11 @@ from typing import cast
 
 import numpy as np
 import pytest
+from array_type import NumericArray
 
 from image_hash import BitwiseHasher, VectorHasher, WaveletHash
 from image_hash.hasher import ImageHasher
 from image_hash.method import HashMethod
-from image_hash.types import NumericArray
 
 from ._helpers import (
     build_hasher,

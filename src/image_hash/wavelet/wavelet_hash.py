@@ -5,8 +5,8 @@ from typing import cast
 
 import cv2
 import numpy as np
+from array_type import FloatArray, NumericArray
 
-from ..types import FloatArray, NumericArray
 from .mode import WaveletMode
 from .protocols import PYWT
 
