@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T12:11:34.608878Z"
+exclude-newer = "2026-12-20T23:44:29.050676Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -112,7 +112,7 @@ wheels = [
 
 [[package]]
 name = "image-hash"
-version = "0.0.1"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "array-type" },
