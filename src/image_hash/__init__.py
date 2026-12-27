@@ -2,7 +2,7 @@ from .hasher import ImageHasher
 from .hashers import BitwiseHasher, VectorHasher
 from .method import HashMethod
 from .wavelet import (
-    WaveletHash,
+    WaveletHasher,
     WaveletMode,
 )
 
@@ -11,6 +11,6 @@ __all__ = [
     "ImageHasher",
     "BitwiseHasher",
     "VectorHasher",
-    "WaveletHash",
+    "WaveletHasher",
     "WaveletMode",
 ]

@@ -12,15 +12,15 @@ from array_type import FloatArray, NumericArray
 
 from image_hash.hasher import ImageHasher
 from image_hash.method import HashMethod
-from image_hash.wavelet import WaveletHash
+from image_hash.wavelet import WaveletHasher
 
 
 def build_hasher(method: HashMethod) -> ImageHasher:
-    """Build ImageHasher for the given method (single place for WaveletHash handling)."""
+    """Build ImageHasher for the given method (single place for WaveletHasher handling)."""
     if method == HashMethod.WAVELET:
         wavelet_obj = method.object
-        if not isinstance(wavelet_obj, WaveletHash):
-            raise TypeError("HashMethod.WAVELET must provide WaveletHash object.")
+        if not isinstance(wavelet_obj, WaveletHasher):
+            raise TypeError("HashMethod.WAVELET must provide WaveletHasher object.")
         return ImageHasher.build(method=method, wavelet_obj=wavelet_obj)
     return ImageHasher.build(method=method)
 

@@ -10,7 +10,7 @@ import numpy as np
 from array_type import FloatArray, IntegerArray, NumericArray, UInt8Array
 
 from .method import HashMethod
-from .wavelet import WaveletHash
+from .wavelet import WaveletHasher
 
 
 @dataclass
@@ -25,7 +25,7 @@ class ImageHasher(ABC):
     _implementations: ClassVar[dict[bool, type[ImageHasher]]] = {}
 
     method: HashMethod
-    hash_obj: cv2.img_hash.ImgHashBase | WaveletHash
+    hash_obj: cv2.img_hash.ImgHashBase | WaveletHasher
 
     def __init_subclass__(cls, *, is_bit_convertible: bool) -> None:
         """
@@ -136,7 +136,7 @@ class ImageHasher(ABC):
 
     @classmethod
     def build(
-        cls, method: HashMethod, wavelet_obj: WaveletHash | None = None
+        cls, method: HashMethod, wavelet_obj: WaveletHasher | None = None
     ) -> ImageHasher:
         """
         Create BitwiseHasher or VectorHasher according to the method.
@@ -145,7 +145,7 @@ class ImageHasher(ABC):
         ----------
         method : HashMethod
             The hash method to use.
-        wavelet_obj: WaveletHash | None
+        wavelet_obj: WaveletHasher | None
             The wavelet object to use.
 
         Returns
@@ -157,7 +157,7 @@ class ImageHasher(ABC):
         implementation = ImageHasher._implementations[method.is_bit_convertible]
         if method == HashMethod.WAVELET:
             if wavelet_obj is None:
-                wavelet_obj = WaveletHash()
+                wavelet_obj = WaveletHasher()
                 warnings.warn(
                     "Wavelet object is not provided, using default values.",
                     stacklevel=2,

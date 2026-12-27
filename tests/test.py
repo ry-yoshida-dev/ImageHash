@@ -15,7 +15,7 @@ import numpy as np
 import pytest
 from array_type import NumericArray
 
-from image_hash import BitwiseHasher, VectorHasher, WaveletHash
+from image_hash import BitwiseHasher, VectorHasher, WaveletHasher
 from image_hash.hasher import ImageHasher
 from image_hash.method import HashMethod
 
@@ -64,13 +64,13 @@ def test_build_selects_hasher_by_bit_convertibility(method: HashMethod) -> None:
 def test_build_wavelet_without_object_warns() -> None:
     with pytest.warns(UserWarning, match="Wavelet object is not provided"):
         hasher = ImageHasher.build(HashMethod.WAVELET)
-    assert isinstance(hasher.hash_obj, WaveletHash)
+    assert isinstance(hasher.hash_obj, WaveletHasher)
 
 
 def test_build_non_wavelet_with_wavelet_object_warns() -> None:
     with pytest.warns(UserWarning, match="not used for non-WAVELET"):
-        hasher = ImageHasher.build(HashMethod.P, wavelet_obj=WaveletHash())
-    assert not isinstance(hasher.hash_obj, WaveletHash)
+        hasher = ImageHasher.build(HashMethod.P, wavelet_obj=WaveletHasher())
+    assert not isinstance(hasher.hash_obj, WaveletHasher)
 
 
 def test_hasher_rejects_mismatched_method() -> None:
@@ -111,29 +111,29 @@ def test_wavelet_hash_size_is_not_fixed() -> None:
 
 
 @pytest.mark.parametrize("hash_size", [8, 16])
-def test_wavelet_hash_has_hash_size_squared_bits(
+def test_wavelet_hasher_has_hash_size_squared_bits(
     hash_size: int, dummy_images: dict[str, NumericArray]
 ) -> None:
-    wavelet_hash = WaveletHash(hash_size=hash_size)
-    hash_value = wavelet_hash.compute(dummy_images["source"])
+    wavelet_hasher = WaveletHasher(hash_size=hash_size)
+    hash_value = wavelet_hasher.compute(dummy_images["source"])
     assert hash_value.shape == (hash_size * hash_size // 8,)
-    assert wavelet_hash.compare(hash_value, hash_value) == 0.0
+    assert wavelet_hasher.compare(hash_value, hash_value) == 0.0
 
 
 @pytest.mark.parametrize(("hash_size", "image_scale"), [(6, None), (0, None), (8, 12)])
-def test_wavelet_hash_rejects_non_power_of_two(
+def test_wavelet_hasher_rejects_non_power_of_two(
     hash_size: int, image_scale: int | None
 ) -> None:
     with pytest.raises(ValueError, match="power of 2"):
-        _ = WaveletHash(hash_size=hash_size, image_scale=image_scale)
+        _ = WaveletHasher(hash_size=hash_size, image_scale=image_scale)
 
 
-def test_wavelet_hash_rejects_image_scale_smaller_than_hash_size(
+def test_wavelet_hasher_rejects_image_scale_smaller_than_hash_size(
     dummy_images: dict[str, NumericArray],
 ) -> None:
-    wavelet_hash = WaveletHash(hash_size=16, image_scale=8)
+    wavelet_hasher = WaveletHasher(hash_size=16, image_scale=8)
     with pytest.raises(ValueError, match="cannot be larger than image_scale"):
-        _ = wavelet_hash.compute(dummy_images["source"])
+        _ = wavelet_hasher.compute(dummy_images["source"])
 
 
 def test_cross_distance_real_paths(real_images: dict[str, NumericArray]) -> None:

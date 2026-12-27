@@ -5,7 +5,7 @@ from typing import override
 
 import cv2
 
-from .wavelet import WaveletHash
+from .wavelet import WaveletHasher
 
 
 class HashMethod(Enum):
@@ -33,13 +33,13 @@ class HashMethod(Enum):
     # DifferenceHash = "DifferenceHash"
 
     @property
-    def object(self) -> cv2.img_hash.ImgHashBase | WaveletHash:
+    def object(self) -> cv2.img_hash.ImgHashBase | WaveletHasher:
         """
         Get the object of the hash method.
 
         Returns
         -------
-        cv2.img_hash.ImgHashBase | WaveletHash: The object of the hash method.
+        cv2.img_hash.ImgHashBase | WaveletHasher: The object of the hash method.
         """
         match self:
             case self.P:
@@ -55,7 +55,7 @@ class HashMethod(Enum):
             case self.RADIAL_VARIANCE:
                 return cv2.img_hash.RadialVarianceHash.create()
             case self.WAVELET:
-                return WaveletHash()
+                return WaveletHasher()
 
     @property
     def opencv_name(self) -> str:
@@ -105,7 +105,7 @@ class HashMethod(Enum):
                 return 40
             case self.WAVELET:
                 raise ValueError(
-                    "HashMethod.WAVELET does not have a fixed hash_size. Use WaveletHash.hash_size from your WaveletHash instance instead."
+                    "HashMethod.WAVELET does not have a fixed hash_size. Use WaveletHasher.hash_size from your WaveletHasher instance instead."
                 )
 
     @property

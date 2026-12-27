@@ -12,7 +12,7 @@ from .protocols import PYWT
 
 
 @dataclass
-class WaveletHash:
+class WaveletHasher:
     """
     Wavelet Hash: hash_size * hash_size bits from DWT low-frequency band.
 
