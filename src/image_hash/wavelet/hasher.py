@@ -28,9 +28,8 @@ class WaveletHasher:
     def __post_init__(self) -> None:
         if self.hash_size <= 0 or (self.hash_size & (self.hash_size - 1)) != 0:
             raise ValueError("hash_size must be a power of 2")
-        if (
-            self.image_scale is not None
-            and (self.image_scale & (self.image_scale - 1)) != 0
+        if self.image_scale is not None and (
+            self.image_scale <= 0 or (self.image_scale & (self.image_scale - 1)) != 0
         ):
             raise ValueError("image_scale must be a power of 2")
 

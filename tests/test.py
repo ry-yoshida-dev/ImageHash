@@ -120,7 +120,9 @@ def test_wavelet_hasher_has_hash_size_squared_bits(
     assert wavelet_hasher.compare(hash_value, hash_value) == 0.0
 
 
-@pytest.mark.parametrize(("hash_size", "image_scale"), [(6, None), (0, None), (8, 12)])
+@pytest.mark.parametrize(
+    ("hash_size", "image_scale"), [(6, None), (0, None), (8, 12), (8, 0), (8, -8)]
+)
 def test_wavelet_hasher_rejects_non_power_of_two(
     hash_size: int, image_scale: int | None
 ) -> None:
